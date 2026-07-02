@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Center – User Guide</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="./data.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+
+  <!-- ── TOP NAVIGATION ── -->
+  <header class="top-nav">
+    <!-- Hamburger (mobile) -->
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6"  x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <!-- Search bar -->
+    <div class="nav-search-wrap">
+      <span class="search-icon">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </span>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder='Try "How do I import Excel files?"'
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search help articles"
+      />
+      <button class="search-clear-btn" aria-label="Clear search">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    
+  </header>
+
+  <!-- ── PAGE LAYOUT ── -->
+  <div class="page-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <nav class="sidebar" aria-label="Help categories">
+      <ul class="sidebar-nav" id="sidebarNav"></ul>
+    </nav>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content" id="mainContent">
+
+      <!-- Search results banner -->
+      <div class="search-results-bar" id="searchResultsBar" role="status" aria-live="polite">
+        <span>
+          Found <strong id="searchResultCount">0</strong> article(s) matching
+          "<strong id="searchResultQuery"></strong>"
+        </span>
+        <button class="clear-search-link" id="clearSearchBtn">Clear search</button>
+      </div>
+
+      <!-- Controls bar -->
+      <div class="controls-bar">
+        <div class="controls-left">
+          <ul class="category-pill-list" id="categoryPills" role="list" aria-label="Category filters"></ul>
+        </div>
+        <div class="controls-right">
+          <button class="btn-control" id="expandAllBtn" aria-label="Expand all articles">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+            Expand All
+          </button>
+          <button class="btn-control" id="collapseAllBtn" aria-label="Collapse all articles">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"/>
+            </svg>
+            Collapse All
+          </button>
+        </div>
+      </div>
+
+      <!-- Articles container (populated by JS) -->
+      <div id="articlesContainer"></div>
+
+      <!-- No results state -->
+      <div class="no-results" id="noResults" role="alert">
+        <div class="no-results-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="8" y1="11" x2="14" y2="11" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>No results found for "<span id="noResultsQuery"></span>"</h3>
+        <p>Try different keywords or browse the categories on the left.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  
+
+  <!-- ── BACK TO TOP ── -->
+  <button id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- ── MOBILE NAV ── -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav-panel" id="mobileNavPanel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-nav-close">
+      <span>Help Center</span>
+      <button class="mobile-nav-close-btn" id="mobileNavClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <ul class="sidebar-nav" id="mobileSidebarNav"></ul>
+  </div>
+
+</body>
+</html>
